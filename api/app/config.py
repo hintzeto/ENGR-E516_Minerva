@@ -10,3 +10,10 @@ REQUEST_TIMOUT_SECONDS = float(os.getenv("REQUEST_TIMEOUT_SECONDS", "300"))
 MAX_CHARS_PER_FILE = 20_000
 MAX_CONTEXT_CHARS = 40_000
 MAX_UPLOAD_MB = 50 
+
+# Database: course materials with pgvector
+# Databse VM's private IP. Same databse as the UI's user table
+DATABASE_URI = os.getenv("DATABASE_URI", "")
+EMBED_MODEL = "BAAI/bge-small-en-v1.5"  # 384-number vectors(CPU)
+CHUNK_CHARS = 800                       # Chars per stored chunk 
+TOP_K = int(os.getenv("TOP_K", "4"))    # chunks sent to model per question

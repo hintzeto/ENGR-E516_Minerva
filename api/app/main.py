@@ -11,9 +11,19 @@ from .agents.feedback import feedback_answer
 from .agents.planner import plan_answer
 from .agents.tutor import tutor_answer
 from .llm import custom_error
+from contextlib import asynccontextmanager
+from fastapi.concurrency import run_in_threadpool
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    try:
+        store.init_db()
+    except Exception:
+        log.exception("Could not reach the database at startup")
+    yield
 
 log = logging.getLogger("minerva.api")
-app = FastAPI(title="Minerva API")
+app = FastAPI(title="Minerva API", lifespan=lifespan)
 
 
 class Message(BaseModel):
@@ -109,7 +119,7 @@ async def upload_material(user_id: str = Form(...), course: str = Form(""),
                           file: UploadFile = File(...)):
     data = await _read_upload(file)
     try:
-        return store.add_material(user_id, file.filename, data, course or None)
+        return await run_in_threadpool(store.add_material, user_id, file.filename, data, course or None)
     except store.UnreadableFile as err:
         raise HTTPException(422, str(err))
 

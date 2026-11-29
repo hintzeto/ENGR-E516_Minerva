@@ -9,7 +9,8 @@ from .. import llm, store
 
 def tutor_answer(user_id: str, course: str, messages: list[dict]):
     """Returns (sources, token_stream)."""
-    context, sources = store.material_context(user_id, course)
+    question = messages[-1]["content"]
+    context, sources = store.material_context(user_id, course, question)
     prompt = list(messages)
     if context:
         prompt.insert(0, {"role": "system",
