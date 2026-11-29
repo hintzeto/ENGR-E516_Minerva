@@ -11,6 +11,9 @@ from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
 
 from . import config 
 
+if not config.DATABASE_URI:
+    raise RuntimeError("DATABASE_URI is not set. Add it to api/.env (see api/.env.example).")
+
 engine = create_engine(config.DATABASE_URI, pool_pre_ping=True)
 Session = sessionmaker(engine)
 

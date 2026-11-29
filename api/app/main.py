@@ -14,6 +14,7 @@ from .llm import custom_error
 from contextlib import asynccontextmanager
 from fastapi.concurrency import run_in_threadpool
 
+log = logging.getLogger("minerva.api")
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     try:
@@ -22,9 +23,18 @@ async def lifespan(app: FastAPI):
         log.exception("Could not reach the database at startup")
     yield
 
-log = logging.getLogger("minerva.api")
+
 app = FastAPI(title="Minerva API", lifespan=lifespan)
 
+from fastapi.responses import JSONResponse, StreamingResponse
+from sqlalchemy.exc import SQLAlchemyError
+
+
+@app.exception_handler(SQLAlchemyError)
+async def database_error(request, err):
+    log.exception("Database error")
+    return JSONResponse(status_code=503,
+                        content={"detail": "The database is unreachable. Please try again later."})
 
 class Message(BaseModel):
     role: str
@@ -72,7 +82,7 @@ def _ndjson(lines: AsyncIterator[str]) -> StreamingResponse:
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "model": config.OPENAI_MODEL}
+    return {"status": "ok", "langflow": config.LANGFLOW_URL}
 
 
 @app.post("/tutor/chat")
@@ -85,7 +95,7 @@ async def tutor_chat(req: TutorRequest):
 
 @app.post("/resources/plan")
 async def resources_plan(req: PlanRequest):
-    chunks = plan_answer([t.model_dump() for t in req.tasks], req.message)
+    chunks = plan_answer(req.user_id, [t.model_dump() for t in req.tasks], req.message)
     return _ndjson(_stream_answer(chunks))
 
 
@@ -106,7 +116,7 @@ async def feedback(user_id: str = Form(...), prompt: str = Form(""), file: Uploa
     if not text:
         raise HTTPException(422, f"{file.filename} doesn't contain any readable text.")
     try:
-        return await feedback_answer(file.filename, text, prompt)
+        return await feedback_answer(user_id, file.filename, text, prompt)
     except json.JSONDecodeError:
         raise HTTPException(502, "The AI model returned feedback in an unexpected format. Try again.")
     except Exception as err:

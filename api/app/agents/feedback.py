@@ -2,7 +2,7 @@
 import json
 import re
 
-from .. import llm
+from .. import config, llm
 
 FORMAT = ('Reply with only a JSON object with these keys: "summary" (string), '
           '"strengths", "improvements", "suggestions" (each a list of strings).')
@@ -23,8 +23,9 @@ def _parse(text: str) -> dict:
             "sources": []}
 
 
-async def feedback_answer(filename: str, submission: str, rubric: str) -> dict:
+async def feedback_answer(user_id: str, filename: str, submission: str, rubric: str) -> dict:
     content = (f"Give feedback on this student submission. {FORMAT}\n\n"
                f"Assignment prompt / rubric:\n{rubric or '(none provided)'}\n\n"
                f"Submission ({filename}):\n{submission}")
-    return _parse(await llm.complete([{"role": "user", "content": content}]))
+    answer = await llm.complete(config.FEEDBACK_FLOW, [{"role": "user", "content": content}], f"{user_id}:feedback")
+    return _parse(answer)
