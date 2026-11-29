@@ -3,7 +3,7 @@ import logging
 from typing import AsyncIterator
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
-from fastapi.responses import StreamingResponse
+from fastapi.responses import StreamingResponse, JSONResponse
 from pydantic import BaseModel
 
 from . import config, store 
@@ -13,6 +13,7 @@ from .agents.tutor import tutor_answer
 from .llm import custom_error
 from contextlib import asynccontextmanager
 from fastapi.concurrency import run_in_threadpool
+from sqlalchemy.exc import SQLAlchemyError
 
 log = logging.getLogger("minerva.api")
 @asynccontextmanager
@@ -25,10 +26,6 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="Minerva API", lifespan=lifespan)
-
-from fastapi.responses import JSONResponse, StreamingResponse
-from sqlalchemy.exc import SQLAlchemyError
-
 
 @app.exception_handler(SQLAlchemyError)
 async def database_error(request, err):

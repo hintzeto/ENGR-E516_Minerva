@@ -1,8 +1,7 @@
 """
 llm.py - The one place the API connects LangFlow.
 
-Each call is an HTTP POST to {OPENAI_BASE_URL}/chat/completions, so the same code
-works with vLLM, Gemini's OpenAI-compatible endpoint, OpenAI, or SGLang.
+Calls {LANGFLOW_URL}/api/v1/run/{flow}
 """
 import json
 import logging

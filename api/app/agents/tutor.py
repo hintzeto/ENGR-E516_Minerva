@@ -4,10 +4,11 @@ tutor.py - The Tutor agent, as a plain function.
 Two steps: find the student's course materials, then ask the model with them.
 (LangGraph was removed; Langflow will take over the agent logic later.)
 """
-from .. import llm, store
+
 import logging
 from sqlalchemy.exc import SQLAlchemyError
-from ... import config, llm, store
+from .. import config, llm, store
+
 log = logging.getLogger("minerva.tutor")
 
 def tutor_answer(user_id: str, course: str, messages: list[dict]):
