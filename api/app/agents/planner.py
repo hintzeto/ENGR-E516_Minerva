@@ -1,10 +1,10 @@
 """planner.py - Resource Management agent, as a plain function."""
 from datetime import datetime
 
-from .. import llm
+from .. import config, llm
 
 
-def plan_answer(tasks: list[dict], message: str):
+def plan_answer(user_id: str, tasks: list[dict], message: str):
     """Returns a token_stream with the study plan or reply."""
     tasks = sorted(tasks, key=lambda t: t["due"])
     task_lines = "\n".join(
@@ -12,4 +12,4 @@ def plan_answer(tasks: list[dict], message: str):
     ) or "(no tasks in the planner yet)"
     today = datetime.now().strftime("%A, %Y-%m-%d")
     content = f"Today is {today}.\n\nMy planner tasks:\n{task_lines}\n\n{message}"
-    return llm.stream([{"role": "user", "content": content}])
+    return llm.stream(config.PLANNER_FLOW, [{"role": "user", "content": content}], f"{user_id}:planner")
