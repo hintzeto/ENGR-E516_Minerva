@@ -1,0 +1,52 @@
+(.venv) exouser@minerva-main:~/guidellm$ pgbench --dbname pgbench --protocol=prepared --builtin=simple-update --host 10.4.36.35 --username minerva -c 10 -T 60 -j 4
+Password:
+pgbench (17.12 (Debian 17.12-0+deb13u1), server 16.16 (Debian 16.16-1.pgdg12+1))
+
+starting vacuum...end.
+transaction type: <builtin: simple update>
+scaling factor: 500
+query mode: prepared
+number of clients: 10
+number of threads: 4
+maximum number of tries: 1
+duration: 60 s
+number of transactions actually processed: 23864
+number of failed transactions: 0 (0.000%)
+latency average = 25.228 ms
+initial connection time = 52.374 ms
+tps = 396.378136 (without initial connection time)
+(.venv) exouser@minerva-main:~/guidellm$
+(.venv) exouser@minerva-main:~/guidellm$ pgbench --dbname pgbench --protocol=prepared --builtin=simple-update --host 10.4.36.35 --username minerva -c 10 -T 60 -j 4
+Password:
+pgbench (17.12 (Debian 17.12-0+deb13u1), server 16.16 (Debian 16.16-1.pgdg12+1))
+starting vacuum...
+end.
+transaction type: <builtin: simple update>
+scaling factor: 500
+query mode: prepared
+number of clients: 10
+number of threads: 4
+maximum number of tries: 1
+duration: 60 s
+number of transactions actually processed: 18727
+number of failed transactions: 0 (0.000%)
+latency average = 32.618 ms
+initial connection time = 50.859 ms
+tps = 306.582681 (without initial connection time)
+(.venv) exouser@minerva-main:~/guidellm$
+(.venv) exouser@minerva-main:~/guidellm$ pgbench --dbname pgbench --protocol=prepared --builtin=simple-update --host 10.4.36.35 --username minerva -c 10 -T 60 -j 4
+Password:
+pgbench (17.12 (Debian 17.12-0+deb13u1), server 16.16 (Debian 16.16-1.pgdg12+1))
+starting vacuum...end.
+transaction type: <builtin: simple update>
+scaling factor: 500
+query mode: prepared
+number of clients: 10
+number of threads: 4
+maximum number of tries: 1
+duration: 60 s
+number of transactions actually processed: 24334
+number of failed transactions: 0 (0.000%)
+latency average = 24.836 ms
+initial connection time = 50.540 ms
+tps = 402.634794 (without initial connection time)

@@ -1,0 +1,48 @@
+(.venv) exouser@minerva-main:~$ pgbench --dbname pgbench --protocol=prepared --builtin=simple-update --host 10.4.36.35 --username minerva -c 10 -T 60 -j 4
+Password:
+pgbench (17.12 (Debian 17.12-0+deb13u1), server 16.16 (Debian 16.16-1.pgdg12+1))
+starting vacuum...end.
+transaction type: <builtin: simple update>
+scaling factor: 500
+query mode: prepared
+number of clients: 10
+number of threads: 4
+maximum number of tries: 1
+duration: 60 s
+number of transactions actually processed: 31687
+number of failed transactions: 0 (0.000%)
+latency average = 18.924 ms
+initial connection time = 49.777 ms
+tps = 528.435066 (without initial connection time)
+(.venv) exouser@minerva-main:~$ pgbench --dbname pgbench --protocol=prepared --builtin=simple-update --host 10.4.36.35 --username minerva -c 10 -T 60 -j 4
+Password:
+pgbench (17.12 (Debian 17.12-0+deb13u1), server 16.16 (Debian 16.16-1.pgdg12+1))
+starting vacuum...end.
+transaction type: <builtin: simple update>
+scaling factor: 500
+query mode: prepared
+number of clients: 10
+number of threads: 4
+maximum number of tries: 1
+duration: 60 s
+number of transactions actually processed: 24892
+number of failed transactions: 0 (0.000%)
+latency average = 24.087 ms
+initial connection time = 51.112 ms
+tps = 415.162207 (without initial connection time)
+(.venv) exouser@minerva-main:~$ pgbench --dbname pgbench --protocol=prepared --builtin=simple-update --host 10.4.36.35 --username minerva -c 10 -T 60 -j 4
+Password:
+pgbench (17.12 (Debian 17.12-0+deb13u1), server 16.16 (Debian 16.16-1.pgdg12+1))
+starting vacuum...end.
+transaction type: <builtin: simple update>
+scaling factor: 500
+query mode: prepared
+number of clients: 10
+number of threads: 4
+maximum number of tries: 1
+duration: 60 s
+number of transactions actually processed: 30677
+number of failed transactions: 0 (0.000%)
+latency average = 19.562 ms
+initial connection time = 44.851 ms
+tps = 511.206278 (without initial connection time)

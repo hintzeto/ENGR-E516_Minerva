@@ -1,7 +1,0 @@
-condition,metric,n_ok,n_total,median_s,p95_s,mean_s,min_s,max_s
-with_rag,sources,10,10,0.022,0.041,0.026,0.016,0.041
-with_rag,ttft,10,10,0.512,0.637,0.502,0.327,0.655
-with_rag,total,10,10,6.838,6.968,5.869,3.674,6.981
-without_rag,sources,10,10,0.025,0.042,0.028,0.017,0.046
-without_rag,ttft,10,10,0.334,0.353,0.332,0.3,0.355
-without_rag,total,10,10,5.395,6.887,5.528,3.812,6.912
